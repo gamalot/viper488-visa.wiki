@@ -138,7 +138,8 @@ the reason ([USBTMC instruments](USBTMC-instruments)).
   added until you click **Add** beside an instrument.
 - **Every search also scans the network**: off by default ([LAN instruments](LAN-instruments#discovery)).
 
-A LAN/GPIB gateway has its own page, with **Find its instruments** ([LAN/GPIB gateways](LAN∕GPIB-gateways)).
+A LAN/GPIB gateway has its own page, with **Find its instruments**, and **Open its web page in the browser** if the gateway
+has one ([LAN/GPIB gateways](LAN∕GPIB-gateways)).
 
 ### Serial ports
 

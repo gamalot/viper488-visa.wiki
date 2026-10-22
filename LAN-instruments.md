@@ -94,6 +94,7 @@ HiSLIP encryption (TLS) is not supported.
 
 Most LXI instruments have a web page. If the instrument has one, its page in Symbiotic Explorer has **Open its web page in the
 browser**. To know whether it has one, Symbiotic Explorer asks the instrument once for its LXI identification on port 80.
+A LAN/GPIB gateway's page has the same button for the gateway's own web page.
 
 ## LAN/GPIB gateways
 
