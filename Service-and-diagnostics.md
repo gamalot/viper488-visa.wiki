@@ -22,7 +22,7 @@ it. If one is, the program reports an error naming the programs that use the old
 
 ## The Service and diagnostics page
 
-**Tools › Service and diagnostics**, or click the service's state in Instrument Explorer's status bar.
+**Tools › Service and diagnostics**, or click the service's state in Symbiotic Explorer's status bar.
 
 > **[Screenshot service-01]** The **Service and diagnostics** page: the **Service** box with the state **Running**, what it
 > holds and the **Stop the service** button; below it the **Diagnostics** box with the log and **Make a diagnostics bundle**.
@@ -30,7 +30,7 @@ it. If one is, the program reports an error naming the programs that use the old
 
 - **State**: **Running**, **Not running** (it starts when a program needs it), or **Stopped**.
 - **Stop the service** stops it now, which frees every adapter, USB instrument and serial port for another tool.
-  Instrument Explorer then does not start it again until you click **Start the service**, though any other program that
+  Symbiotic Explorer then does not start it again until you click **Start the service**, though any other program that
   needs an instrument still does.
 - **Service log**: the end of the service's log, which says what it opened, what failed and why.
 - **Make a diagnostics bundle**: see below.

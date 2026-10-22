@@ -14,7 +14,7 @@ program uses them as it would on any other adapter.
 Symbiotic VISA never sends anything to a serial port you have not set up as a controller. It cannot tell a controller from a
 serial instrument without sending commands to it, so you say which port it is.
 
-**In Instrument Explorer**: click **Serial ports** in the tree, and for the controller's port choose **GPIB controller (kind found on
+**In Symbiotic Explorer**: click **Serial ports** in the tree, and for the controller's port choose **GPIB controller (kind found on
 connecting)**. Or choose **Prologix GPIB-USB** or **AR488** to fix the kind.
 
 > **[Screenshot bridge-01]** The **Serial ports** page with one port set to **GPIB controller (kind found on connecting)**

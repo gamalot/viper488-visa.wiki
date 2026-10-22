@@ -43,7 +43,7 @@ Any one of these:
 
 - **When installing**: tick the features **Register with the IVI VISA router**, **Register the VISA.NET implementation** and
   **Register the VISA COM implementation**. Uninstalling Symbiotic VISA takes them back.
-- **In Instrument Explorer**: **Settings › Found by other applications**, and **Register** or **Unregister** beside
+- **In Symbiotic Explorer**: **Settings › Found by other applications**, and **Register** or **Unregister** beside
   each one. Windows asks for administrator rights.
 
   > **[Screenshot ivi-01]** The **Found by other applications** part of the **Settings** page: the three registrations, the

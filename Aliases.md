@@ -15,7 +15,7 @@ change the alias, not the program. Bind the alias to the instrument, and Symbiot
 
 ## Making an alias
 
-**In Instrument Explorer**: **Tools › Manage aliases…** lists every resource name Symbiotic VISA knows. Click **+** on a resource name,
+**In Symbiotic Explorer**: **Tools › Manage aliases…** lists every resource name Symbiotic VISA knows. Click **+** on a resource name,
 type the alias and save. The pencil changes an alias, and the bin removes it.
 
 > **[Screenshot alias-01]** The aliases window: a few resource names, two of them with aliases, one row with **+** framed, and
@@ -38,7 +38,7 @@ An alias takes effect at once, in every program on this computer; nothing needs 
   means itself;
 - case does not matter: `dmm` opens `DMM`.
 
-A resource can have one alias in Instrument Explorer. Each of a LAN instrument's resource names (`::inst0::INSTR`, `::hislip0::INSTR`,
+A resource can have one alias in Symbiotic Explorer. Each of a LAN instrument's resource names (`::inst0::INSTR`, `::hislip0::INSTR`,
 `::5025::SOCKET`) is a resource of its own, with its own alias.
 
 `COM3` is a built-in alias of `ASRL3::INSTR` on Windows; you do not need to make it.
@@ -67,7 +67,7 @@ The **Listed to applications as** column of the aliases window decides, for each
 This only decides what a search lists. A program can always open a resource by its name or its alias, whatever is chosen
 here. **Not exposed** is the way to keep, for example, a serial port that is not an instrument out of every program's list.
 
-Instrument Explorer always shows everything, whatever is chosen here.
+Symbiotic Explorer always shows everything, whatever is chosen here.
 
 A program that opens every resource a search lists opens the same instrument twice under **Name and alias**.
 

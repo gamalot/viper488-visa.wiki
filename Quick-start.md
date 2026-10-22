@@ -35,19 +35,19 @@ Connect the instrument to the Viper488 adapter with a GPIB cable, switch the ins
 computer.
 Note the instrument's GPIB address, set on its front panel (22 below).
 
-### Step 2: open Instrument Explorer
+### Step 2: open Symbiotic Explorer
 
-Open **Symbiotic Instrument Explorer** from the Start menu (Windows) or the applications menu (Linux), or **Symbiotic** from
+Open **Symbiotic Explorer** from the Start menu (Windows) or the applications menu (Linux), or **Symbiotic** from
 Applications (macOS).
 
 **You should see:** on the left, a tree with **GPIB** at the top and, under it, `GPIB0` with your instrument at address 22,
 named by the model its `*IDN?` answer gives. The status bar at the bottom says **Service ready**.
 
-> **[Screenshot quick-01]** Instrument Explorer just after opening: the tree with **GPIB**, `GPIB0` (the Viper488 adapter) and one
+> **[Screenshot quick-01]** Symbiotic Explorer just after opening: the tree with **GPIB**, `GPIB0` (the Viper488 adapter) and one
 > instrument under it named by its model, and **Service ready** in the status bar. Frame the instrument's row.
 
 If the tree shows the board but no instrument, check the cable, the address and that the instrument is on, then click
-**Refresh** in the toolbar at the top of the window.
+**Refresh** in the toolbar.
 
 ### Step 3: talk to it in the console
 
@@ -95,9 +95,9 @@ You are done. Where next:
 Connect the instrument to the same network as the computer and switch it on. Read its IP address from its front panel or
 its network settings (192.168.1.20 below). From the computer, `ping 192.168.1.20` should answer.
 
-### Step 2: add it in Instrument Explorer
+### Step 2: add it in Symbiotic Explorer
 
-1. Open Instrument Explorer (path A, step 2).
+1. Open Symbiotic Explorer (path A, step 2).
 2. Click **LAN instruments** in the tree.
 3. Either type its resource name in **A TCPIP resource name**, such as `TCPIP0::192.168.1.20::INSTR`, and click **Add**;
    or, under **Find instruments on the network**, click **Scan now**, wait a second, and click **Add** beside your
@@ -126,7 +126,7 @@ inst = rm.open_resource("TCPIP0::192.168.1.20::INSTR")
 print(inst.query("*IDN?"))
 ```
 
-A LAN session is opened by the library inside your program, not by the service, so this works with Instrument Explorer closed and no
+A LAN session is opened by the library inside your program, not by the service, so this works with Symbiotic Explorer closed and no
 adapter anywhere.
 
 You are done. Where next:

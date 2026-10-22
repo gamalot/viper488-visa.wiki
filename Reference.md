@@ -53,7 +53,7 @@ it points to.
   decides whether each appears by name, alias or both ([Aliases](Aliases#what-programs-see)). Listing never opens a
   serial port and never sends a command to an instrument.
 
-Non-VISA settings are never presented as VISA attributes. They are in Instrument Explorer and `symbiotic-ctl`, and the
+Non-VISA settings are never presented as VISA attributes. They are in Symbiotic Explorer and `symbiotic-ctl`, and the
 write speed is also the exported function `symbioticSpeed(board, level, *out)`.
 
 ## Error statuses
@@ -82,7 +82,7 @@ A failed read is always an error status, never an empty success.
 | macOS | `~/.config/symbiotic` | the same |
 
 On Windows the settings folder is shared by every user of the computer. Each file holds one kind of setting, one entry per
-line. A line that cannot be read is ignored, and the rest of the file still counts. Instrument Explorer and `symbiotic-ctl` write them
+line. A line that cannot be read is ignored, and the rest of the file still counts. Symbiotic Explorer and `symbiotic-ctl` write them
 for you; you should never need to edit them, but you can.
 
 | File | Holds | Written by |
@@ -93,9 +93,9 @@ for you; you should never need to edit them, but you can.
 | `bridges.conf` | Which serial ports are Prologix or AR488 controllers | Serial ports page, `symbiotic-ctl bridge` |
 | `speed.conf` | Remembered T1 levels, by adapter | board page, `symbiotic-ctl speed` |
 | `ren.conf` | Adapters that hold REN asserted | board page, `symbiotic-ctl ren` |
-| `instruments.conf` | Per instrument: `*IDN?` on or off, hidden, what a search lists; and **List absent instruments** | Instrument Explorer |
+| `instruments.conf` | Per instrument: `*IDN?` on or off, hidden, what a search lists; and **List absent instruments** | Symbiotic Explorer |
 | `serialports.conf` | macOS only: the number given to each serial port | found ports, the first time |
-| `features.conf` | Which parts Instrument Explorer shows: `service`, `trace`, `alias_binding`, `version` | Instrument Explorer, when missing |
+| `features.conf` | Which parts Symbiotic Explorer shows: `service`, `trace`, `alias_binding`, `version` | Symbiotic Explorer, when missing |
 | `pictures.conf`, `pictures/` | Instrument pictures | pictures window |
 | `firmware/` | The Keysight 82357B's firmware, which you copy in | you |
 
@@ -123,7 +123,7 @@ What Symbiotic VISA does on the network:
 - While a VXI-11 session has service-request events enabled, your program listens for the instrument's call back, on the one
   local address that reaches it. Nothing else listens on the network.
 - A scan (when you ask, or at every search if discovery is on) sends a VXI-11 broadcast on port 111 and an mDNS query.
-- Instrument Explorer asks a LAN instrument once on port 80 for its LXI identification, to know whether it has a web
+- Symbiotic Explorer asks a LAN instrument once on port 80 for its LXI identification, to know whether it has a web
   page.
 
 Programs reach the service on the same computer only: a named pipe on Windows, `\\.\pipe\symbiotic-<your user's SID>`, which

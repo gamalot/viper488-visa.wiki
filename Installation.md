@@ -14,7 +14,8 @@ Every package contains the same parts:
 - **the service**, `symbioticd`: a small background program that holds the USB adapters, USB instruments and serial ports, so
   that several programs can use them at once. The library starts it when a program needs it, and it exits by itself ten
   seconds after the last program is done. You never start it yourself;
-- **Symbiotic Instrument Explorer**, a window that shows every instrument and holds the settings outside VISA;
+- **Symbiotic Explorer**, the graphical application that shows every instrument and holds the settings outside
+  VISA;
 - **`symbiotic-ctl`**, the command-line tool;
 - the C headers.
 
@@ -41,7 +42,7 @@ The features:
 
 | Feature | Default | What it does |
 |---|---|---|
-| **Viper488 Symbiotic VISA** | always | The library, the service, Instrument Explorer, `symbiotic-ctl`, the C headers and import libraries, the VISA.NET and VISA COM assemblies. |
+| **Viper488 Symbiotic VISA** | always | The library, the service, Symbiotic Explorer, `symbiotic-ctl`, the C headers and import libraries, the VISA.NET and VISA COM assemblies. |
 | **USBTMC instruments on WinUSB** | on | A USBTMC instrument that has no driver gets Windows' own WinUSB driver, so that Symbiotic VISA can use it. An instrument that already has a vendor's driver (one installed by Keysight's, NI's or another VISA) keeps it. See below. |
 | **Register with the IVI VISA router** | off | Programs that load `visa64.dll` or `visa32.dll` by name, such as LabVIEW, find Symbiotic VISA. |
 | **Register the VISA.NET implementation** | off | .NET programs that use the IVI `GlobalResourceManager`, such as OpenTAP, find it. |
@@ -49,7 +50,7 @@ The features:
 
 **About the three registrations.** A registration is for the whole computer: every program that scans the system's VISA for
 instruments then reaches yours too, and some programs send commands to every instrument they find. Install them when a
-program you use needs one. You can also add or remove them later, in Instrument Explorer's **Settings** page.
+program you use needs one. You can also add or remove them later, in Symbiotic Explorer's **Settings** page.
 [IVI registration](IVI-registration) explains each one.
 
 **About USBTMC instruments on WinUSB.** Windows only lets a driver package in if it is signed by a certificate the computer
@@ -59,7 +60,7 @@ it. The package is dated 1 January 2000, so any vendor's USBTMC driver always ra
 all get WinUSB. Uninstalling Symbiotic VISA removes both the package and the certificate. If you do not want this, untick the
 feature. Your USBTMC instruments then need a vendor's USBTMC driver ([USBTMC instruments](USBTMC-instruments)).
 
-On older Windows 10 Instrument Explorer needs Microsoft's WebView2 runtime. The installer installs it if it is missing, which needs
+On older Windows 10 Symbiotic Explorer needs Microsoft's WebView2 runtime. The installer installs it if it is missing, which needs
 the internet. Windows 11 already has it.
 
 ### What it puts where
@@ -69,7 +70,7 @@ the internet. Windows 11 already has it.
 | Programs and library | `C:\Program Files\Symbiotic` (or the folder you chose), added to the system `PATH` |
 | Settings, shared by every user | `C:\ProgramData\Symbiotic` |
 | The service's log | `%LOCALAPPDATA%\Symbiotic\logs\symbioticd.log` (each user's own) |
-| Start menu | **Symbiotic Instrument Explorer** |
+| Start menu | **Symbiotic Explorer** |
 
 Each user who uses instruments runs a service of their own. Two users cannot use the same USB adapter at the same moment,
 just as two programs cannot hold one USB device.
@@ -105,7 +106,7 @@ sudo apt install ./symbiotic-visa-<version>-linux-amd64.deb      # or -linux-arm
 ```
 
 The package is linked against glibc 2.34, so it installs on Ubuntu 22.04, Debian 12, Raspberry Pi OS Bookworm and anything
-newer. Instrument Explorer needs WebKitGTK 4.1, which `apt` installs with it. To show Chinese, it also wants `fonts-noto-cjk`, a
+newer. Symbiotic Explorer needs WebKitGTK 4.1, which `apt` installs with it. To show Chinese, it also wants `fonts-noto-cjk`, a
 recommended package.
 
 Then, for serial ports, add yourself to the group that owns them (`dialout` on most distributions) and log out and back in:
@@ -118,13 +119,13 @@ sudo usermod -aG dialout $USER
 
 | What | Where |
 |---|---|
-| Library, service, window, `symbiotic-ctl` | `/usr/lib/symbiotic/` |
-| Commands | `/usr/bin/symbiotic-ctl`, `/usr/bin/symbiotic-config` |
+| Library, service, Symbiotic Explorer, `symbiotic-ctl` |  `/usr/lib/symbiotic/` |
+| Commands | `/usr/bin/symbiotic-ctl`, `/usr/bin/symbiotic-explorer` |
 | C headers | `/usr/include/symbiotic/` |
 | USB permissions | `/usr/lib/udev/rules.d/70-symbiotic.rules` |
 | Settings | `~/.config/symbiotic/` (each user's own) |
 | The service's log | `~/.local/state/symbiotic/symbioticd.log` |
-| Menu | **Symbiotic Instrument Explorer** |
+| Menu | **Symbiotic Explorer** |
 
 The udev rules let an ordinary user open the four GPIB adapters and any USBTMC instrument. They take no device away from a
 kernel driver: a USBTMC instrument that the kernel's `usbtmc` driver has stays with it, and Symbiotic VISA uses it through
@@ -165,7 +166,7 @@ is next plugged in.
    The package is not yet signed by an Apple developer. Without this command, macOS stops the first program that loads the
    library and asks on the screen whether it may run, and the program waits without an error until someone answers. If that
    has already happened, answer the question, run the command, and restart the Mac if the program still hangs.
-3. Open **Symbiotic** from Applications: Symbiotic Instrument Explorer appears.
+3. Open **Symbiotic** from Applications: Symbiotic Explorer appears.
 
 > **[Screenshot install-02]** The opened `.dmg` window, with **Symbiotic** and the **Applications** shortcut side by side, and
 > a Terminal window in front with the `xattr` command typed. Frame the command.

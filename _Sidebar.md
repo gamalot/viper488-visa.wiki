@@ -14,9 +14,9 @@
 - [LAN instruments](LAN-instruments)
 - [Serial instruments](Serial-instruments)
 
-**Instrument Explorer**
+**Symbiotic Explorer**
 
-- [Overview](Instrument-Explorer)
+- [Overview](Symbiotic-Explorer)
 - [Aliases](Aliases)
 - [Service and diagnostics](Service-and-diagnostics)
 - [I/O trace](I∕O-trace)

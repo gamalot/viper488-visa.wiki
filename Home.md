@@ -8,8 +8,8 @@ and C++ programs, VISA.NET and VISA COM applications and IVI drivers, use it to 
 - **LAN instruments** over VXI-11, HiSLIP or a raw socket;
 - **serial instruments** on a COM port or a tty.
 
-It also comes with **Symbiotic Instrument Explorer**, a window that shows every instrument it finds and lets you talk to
-each one, and a command-line tool, `symbiotic-ctl`.
+It also comes with **Symbiotic Explorer**, a graphical application that shows every instrument it finds and
+lets you talk to each one, and a command-line tool, `symbiotic-ctl`.
 
 ```python
 import pyvisa

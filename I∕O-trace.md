@@ -43,7 +43,7 @@ symbiotic-ctl trace clear     # delete the records
 symbiotic-ctl trace status    # on or off, and where the records are
 ```
 
-`symbiotic-ctl trace on` keeps recording with no window open, until `trace off`. Opening the trace window and closing it stops it
+`symbiotic-ctl trace on` keeps recording until `trace off`, without the trace window open. Opening the trace window and closing it stops it
 as well.
 
 ## Where the records are

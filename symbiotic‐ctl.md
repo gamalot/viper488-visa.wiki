@@ -1,6 +1,6 @@
 `symbiotic-ctl` is the command-line tool for everything that is not part of VISA: the adapters' settings, which LAN
 instruments and serial controllers are listed, aliases, the I/O trace, the service's log and the diagnostics bundle.
-Instrument Explorer does the same things; use whichever suits you.
+Symbiotic Explorer does the same things; use whichever suits you.
 
 It is on the `PATH` on Windows and Linux. On macOS, type it with its path:
 `/Applications/Symbiotic.app/Contents/MacOS/symbiotic-ctl`.
@@ -73,7 +73,7 @@ symbiotic-ctl --board 1 speed high
 | Command | What it does |
 |---|---|
 | `trace status` | Whether recording is on, and where the records are. |
-| `trace on` | Starts recording, clearing earlier records. It goes on with no window open, until `trace off`. |
+| `trace on` | Starts recording, clearing earlier records. It goes on until `trace off`, without the I/O trace window open. |
 | `trace off` | Stops recording. |
 | `trace show [-f]` | Prints every program's records, merged by time; `-f` follows new ones. |
 | `trace clear` | Deletes the records. |

@@ -10,7 +10,7 @@ The host can be a name, an IPv4 address, or an IPv6 address in brackets (`[fe80:
 written `hislip0,4881`.
 
 **A LAN session needs neither the service nor an adapter.** The library connects to the instrument from inside your program.
-Instrument Explorer and `symbiotic-ctl` are only needed to choose which LAN instruments a search lists.
+Symbiotic Explorer and `symbiotic-ctl` are only needed to choose which LAN instruments a search lists.
 
 | You want to | Read |
 |---|---|
@@ -25,7 +25,7 @@ Programs can open any LAN instrument by its resource name, listed or not. A sear
 lists only the LAN instruments **you have added**, and among those only the ones that take a connection within 2.5 seconds.
 Nothing is sent to an instrument to check this: the connection is only opened and closed.
 
-**In Instrument Explorer**: click **LAN instruments** in the tree, type a resource name and click **Add**. Or click **Scan now** under
+**In Symbiotic Explorer**: click **LAN instruments** in the tree, type a resource name and click **Add**. Or click **Scan now** under
 **Find instruments on the network**, and **Add** beside an instrument it finds.
 
 **From the command line**:
@@ -38,7 +38,7 @@ symbiotic-ctl lan remove TCPIP0::192.168.1.20::hislip0::INSTR
 
 The list is kept in `lan.conf` in the settings folder, one resource name per line.
 
-To remove one in Instrument Explorer, use its menu in the tree: **Remove…**. The instrument itself is not touched.
+To remove one in Symbiotic Explorer, use its menu in the tree: **Remove…**. The instrument itself is not touched.
 
 **Give your instruments fixed addresses**, on their own network settings or as a reservation in your router's DHCP. The list
 holds addresses, so an instrument that comes back at another address is no longer the one listed. An [alias bound to the
@@ -48,10 +48,10 @@ instrument](Aliases#binding-an-alias-to-one-instrument) finds it again at its ne
 
 By default Symbiotic VISA does not look for instruments on the network. Two ways to look:
 
-- **Once, when you ask**: **Scan now** in Instrument Explorer, or `symbiotic-ctl lan scan`. It sends a VXI-11 broadcast and an mDNS
+- **Once, when you ask**: **Scan now** in Symbiotic Explorer, or `symbiotic-ctl lan scan`. It sends a VXI-11 broadcast and an mDNS
   query (for `_vxi-11`, `_hislip` and `_scpi-raw`), waits about a second, and lists what answered. Nothing is added until you
   add it.
-- **At every search**: `symbiotic-ctl lan discover on`, or **Every search also scans the network** in Instrument Explorer. Every
+- **At every search**: `symbiotic-ctl lan discover on`, or **Every search also scans the network** in Symbiotic Explorer. Every
   program's search then also lists what a scan finds.
 
 Discovery at every search is off by default for two reasons. Each search takes about a second longer. And it lists every
@@ -92,8 +92,8 @@ HiSLIP encryption (TLS) is not supported.
 
 ## The instrument's web page
 
-Most LXI instruments have a web page. If the instrument has one, its page in Instrument Explorer has **Open its web page in the
-browser**. To know whether it has one, Instrument Explorer asks the instrument once for its LXI identification on port 80.
+Most LXI instruments have a web page. If the instrument has one, its page in Symbiotic Explorer has **Open its web page in the
+browser**. To know whether it has one, Symbiotic Explorer asks the instrument once for its LXI identification on port 80.
 
 ## LAN/GPIB gateways
 

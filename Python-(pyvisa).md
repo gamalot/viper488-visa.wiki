@@ -33,7 +33,7 @@ VISA, that is the first thing to check when an instrument is missing.
 
 `pyvisa.ResourceManager()` with no argument loads pyvisa's default library. To have that be Symbiotic VISA:
 
-- **Windows**: register Symbiotic VISA with the IVI VISA router (an installer feature, or Instrument Explorer's
+- **Windows**: register Symbiotic VISA with the IVI VISA router (an installer feature, or Symbiotic Explorer's
   **Settings** page; [IVI registration](IVI-registration)). pyvisa's default on Windows is the router, which then
   reaches Symbiotic VISA's instruments alongside those of any other VISA you have registered.
 - **Any system**: name the library in `.pyvisarc` in your home folder:
@@ -132,6 +132,6 @@ An operation on an instrument that another program has locked fails at once with
 
 ## Seeing what happened
 
-Instrument Explorer's **I/O trace** (**Tools › Open I/O trace…**) records every VISA call that every program makes
+Symbiotic Explorer's **I/O trace** (**Tools › Open I/O trace…**) records every VISA call that every program makes
 through Symbiotic VISA, with its status, its duration and the first bytes of its data. It is the fastest way to see what a
 script actually sent and received ([I/O trace](I∕O-trace)).

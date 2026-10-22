@@ -29,7 +29,7 @@ listed.
 
 ## Finding the instruments
 
-**In Instrument Explorer**:
+**In Symbiotic Explorer**:
 
 1. Click **LAN instruments** in the tree, then **Scan now** under **Find instruments on the network**. A gateway shows up in
    the result as a gateway. Or type the resource name of one instrument behind it, as above, and click **Add**.
