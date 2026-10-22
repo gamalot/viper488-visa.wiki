@@ -18,19 +18,19 @@
 - [Configuration window](Configuration-window)
 - [Aliases](Aliases)
 - [Service and diagnostics](Service-and-diagnostics)
-- [I/O trace](IO-trace)
+- [I/O trace](I∕O-trace)
 
 **Programming**
 
-- [Python (pyvisa)](Python-pyvisa)
+- [Python (pyvisa)](Python-(pyvisa))
 - [IVI registration (Windows)](IVI-registration)
-- [C and C++](C-and-CPP)
-- [VISA.NET (Windows)](VISA-NET)
+- [C and C++](C-and-C++)
+- [VISA.NET (Windows)](VISA.NET)
 - [VISA COM (Windows)](VISA-COM)
 
 **Command line**
 
-- [symbiotic-ctl](symbiotic-ctl)
+- [symbiotic-ctl](symbiotic‐ctl)
 
 **Help**
 

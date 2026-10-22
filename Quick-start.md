@@ -82,7 +82,7 @@ You are done. Where next:
 
 - More about GPIB: board numbers, write speed, REN, service requests, in [GPIB adapters](GPIB-adapters).
 - Give the instrument a name, so that programs open `DMM` instead of `GPIB0::22::INSTR`: [Aliases](Aliases).
-- More pyvisa: [Python (pyvisa)](Python-pyvisa).
+- More pyvisa: [Python (pyvisa)](Python-(pyvisa)).
 
 ---
 
@@ -130,4 +130,4 @@ adapter anywhere.
 You are done. Where next:
 
 - HiSLIP, raw sockets and LAN/GPIB gateways: [LAN instruments](LAN-instruments).
-- More pyvisa: [Python (pyvisa)](Python-pyvisa).
+- More pyvisa: [Python (pyvisa)](Python-(pyvisa)).

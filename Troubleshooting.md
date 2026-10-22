@@ -7,14 +7,14 @@
 ## Start with these three
 
 1. **Is your program using Symbiotic VISA?** In Python, `print(rm.visalib)`: it must be the path of Symbiotic VISA's
-   library ([Python (pyvisa)](Python-pyvisa#loading-the-library)). On a computer with another VISA, a program that loads
+   library ([Python (pyvisa)](Python-(pyvisa)#loading-the-library)). On a computer with another VISA, a program that loads
    "the VISA" by name may get the other one.
 2. **Does Symbiotic VISA see the instrument?** Open the configuration window. If the instrument is in the tree and answers in
    its console, the hardware and Symbiotic VISA are fine, and the problem is between your program and the library. If it is
    not, the problem is the connection, the driver or the settings: look it up below. `symbiotic-ctl list` (GPIB adapters),
    `symbiotic-ctl usb` and `symbiotic-ctl serial` say the same from the command line.
 3. **What did the program actually do?** Open **Tools › Open I/O trace…**, turn on **Record** and run the program again. Every
-   VISA call appears with its status: the first one that fails is usually the answer ([I/O trace](IO-trace)).
+   VISA call appears with its status: the first one that fails is usually the answer ([I/O trace](I∕O-trace)).
 
 The service's log often says why something failed. It is on the **Tools › Service and diagnostics** page, or:
 
@@ -27,7 +27,7 @@ symbiotic-ctl log          # the last 50 lines; -f follows it
 ### Loading the library
 
 **pyvisa says it cannot find or load the VISA library.** The path is wrong, or a 32-bit Python is loading the 64-bit library.
-Use the path for your system and Python ([Python (pyvisa)](Python-pyvisa#loading-the-library)). With no path on Linux or macOS,
+Use the path for your system and Python ([Python (pyvisa)](Python-(pyvisa)#loading-the-library)). With no path on Linux or macOS,
 pyvisa looks for another VISA's library, which Symbiotic VISA does not replace: give the path.
 
 **`ResourceManager()` without a path works, but my instruments are missing** (Windows). Without a path, pyvisa loads the IVI
@@ -95,12 +95,12 @@ again ([GPIB adapters](GPIB-adapters#board-numbers)).
 **A read times out (`VI_ERROR_TMO`).**
 
 - On a raw socket (`::SOCKET`) or a serial port, set `read_termination`: nothing else ends a read there
-  ([Python (pyvisa)](Python-pyvisa#timeouts-and-termination)).
+  ([Python (pyvisa)](Python-(pyvisa)#timeouts-and-termination)).
 - The command was not a query, or had an error: read the instrument's error queue (`SYST:ERR?`).
 - The answer takes longer than the timeout: raise `inst.timeout`.
 
 **Answers get mixed up, or an instrument reports `-410, Query INTERRUPTED`.** Two programs are querying the same instrument at
-once. Lock it around each query ([Python (pyvisa)](Python-pyvisa#several-programs-one-instrument)).
+once. Lock it around each query ([Python (pyvisa)](Python-(pyvisa)#several-programs-one-instrument)).
 
 ### USB, LAN and serial instruments
 

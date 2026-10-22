@@ -133,4 +133,4 @@ An operation on an instrument that another program has locked fails at once with
 
 The configuration window's **I/O trace** (**Tools › Open I/O trace…**) records every VISA call that every program makes
 through Symbiotic VISA, with its status, its duration and the first bytes of its data. It is the fastest way to see what a
-script actually sent and received ([I/O trace](IO-trace)).
+script actually sent and received ([I/O trace](I∕O-trace)).

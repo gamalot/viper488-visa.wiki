@@ -78,7 +78,7 @@ symbiotic-ctl --board 1 speed high
 | `trace show [-f]` | Prints every program's records, merged by time; `-f` follows new ones. |
 | `trace clear` | Deletes the records. |
 
-[I/O trace](IO-trace)
+[I/O trace](I∕O-trace)
 
 ## Exit status
 

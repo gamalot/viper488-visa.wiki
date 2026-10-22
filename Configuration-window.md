@@ -32,7 +32,7 @@ The **Tools** menu:
 |---|---|
 | **Manage aliases…** | The aliases window ([Aliases](Aliases)) |
 | **Manage pictures…** | The pictures window ([Pictures](#pictures)) |
-| **Open I/O trace…** | The I/O trace window ([I/O trace](IO-trace)) |
+| **Open I/O trace…** | The I/O trace window ([I/O trace](I∕O-trace)) |
 | **Service and diagnostics** | The service's state, its log, the diagnostics bundle ([Service and diagnostics](Service-and-diagnostics)) |
 | **About** | The version and platform |
 

@@ -25,7 +25,7 @@ print(rm.open_resource("GPIB0::22::INSTR").query("*IDN?"))
 | Install it | [Installation](Installation) |
 | See an instrument answer, from start to finish, in ten minutes | [Quick start](Quick-start) |
 | Connect a GPIB adapter | [GPIB adapters](GPIB-adapters) |
-| Use it from Python | [Python (pyvisa)](Python-pyvisa) |
+| Use it from Python | [Python (pyvisa)](Python-(pyvisa)) |
 | Fix a problem | [Troubleshooting](Troubleshooting) |
 
 ## What it supports

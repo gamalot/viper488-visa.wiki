@@ -149,7 +149,7 @@ the line is when the adapter is opened. A Prologix controller holds REN itself, 
 
 ## More GPIB
 
-- **Service requests** work on all four adapters, by queue or by handler ([pyvisa's example](Python-pyvisa#service-requests)).
+- **Service requests** work on all four adapters, by queue or by handler ([pyvisa's example](Python-(pyvisa)#service-requests)).
   The service watches the SRQ line and serial-polls the requester; `viReadSTB` then returns the status byte it found.
 - **Secondary addresses**: `GPIB0::9::2::INSTR` is secondary address 2 (0 to 30) of primary address 9. They work on all four
   adapters, but not on a Prologix or AR488. Opening one does not check that anything is there; the first operation says so. A

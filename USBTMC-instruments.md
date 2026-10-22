@@ -82,7 +82,7 @@ No driver claims a USBTMC instrument on macOS, so Symbiotic VISA uses each one d
 - REN, go to local and local lockout, as far as the instrument supports them.
 - Locks, between programs.
 - Service requests, from the instrument's interrupt endpoint, by queue or by handler
-  ([Python (pyvisa)](Python-pyvisa#service-requests)).
+  ([Python (pyvisa)](Python-(pyvisa)#service-requests)).
 - `viUsbControlIn` and `viUsbControlOut`, for vendor-specific control requests.
 
 Some instruments do not implement all of USBTMC. A Siglent SDG1022X Plus, for example, answers every status byte request with
