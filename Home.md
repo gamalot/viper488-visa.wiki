@@ -1,5 +1,6 @@
-Symbiotic VISA is a VISA library for Windows, Linux and macOS. Programs that already speak VISA, such as pyvisa, LabVIEW, C
-and C++ programs, VISA.NET and VISA COM applications and IVI drivers, use it to reach:
+Symbiotic VISA is a VISA runtime for Windows, Linux and macOS: an implementation of VISA, the standard I/O interface for
+test and measurement instruments (IVI Foundation, VPP-4.3), as NI-VISA and Keysight VISA are. Programs that already speak
+VISA, such as pyvisa, LabVIEW, C and C++ programs, VISA.NET and VISA COM applications and IVI drivers, use it to reach:
 
 - **GPIB instruments** behind a USB/GPIB adapter (a Viper488 USB/GPIB adapter: Classic, Dualic or Kinetic; NI GPIB-USB-HS;
   Keysight 82357B; CONTEC GP-IB(USB)FL), behind a Prologix or AR488 controller on a serial port, or behind a LAN/GPIB
