@@ -5,9 +5,9 @@ VISA, such as pyvisa, LabVIEW, C and C++ programs, VISA.NET and VISA COM applica
 - **GPIB instruments** behind a USB/GPIB adapter (a Viper488 USB/GPIB adapter: Classic, Dualic or Kinetic; NI GPIB-USB-HS;
   Keysight 82357B; CONTEC GP-IB(USB)FL), behind a Prologix or AR488 controller on a serial port, or behind a LAN/GPIB
   gateway (Viper488 Etheric, Agilent E5810A);
-- **USBTMC instruments** plugged in by USB;
+- **USBTMC instruments**;
 - **LAN instruments** over VXI-11, HiSLIP or a raw socket;
-- **serial instruments** on a COM port or a tty.
+- **serial instruments**.
 
 It also comes with **Symbiotic Explorer**, a graphical application that shows every instrument it finds and
 lets you talk to each one, and a command-line tool, `symbiotic-ctl`.

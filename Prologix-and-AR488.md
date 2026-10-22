@@ -23,7 +23,7 @@ connecting)**. Or choose **Prologix GPIB-USB** or **AR488** to fix the kind.
 **From the command line**:
 
 ```sh
-symbiotic-ctl bridge add COM5              # Windows; the kind is found on connecting
+symbiotic-ctl bridge add COM5               # Windows; the kind is found on connecting
 symbiotic-ctl bridge add /dev/ttyACM0 ar488 # Linux, kind fixed
 symbiotic-ctl bridge list
 symbiotic-ctl bridge remove COM5

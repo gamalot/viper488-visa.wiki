@@ -141,8 +141,8 @@ rm = pyvisa.ResourceManager("/usr/lib/symbiotic/libvisa64.so")
 ### Upgrade and uninstall
 
 ```sh
-sudo apt install ./symbiotic-visa-<newer>-linux-amd64.deb       # upgrade
-sudo apt remove viper488-symbiotic-visa                          # uninstall
+sudo apt install ./symbiotic-visa-<newer>-linux-amd64.deb      # upgrade
+sudo apt remove viper488-symbiotic-visa                        # uninstall
 ```
 
 Both stop every user's service first. The package's name is `viper488-symbiotic-visa`, whatever the file is called.
