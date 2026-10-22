@@ -1,4 +1,4 @@
-Symbiotic VISA drives four kinds of USB/GPIB adapter directly, without the adapter maker's software. Each adapter is a GPIB
+Symbiotic VISA drives four kinds of USB/GPIB adapter directly, without the adapter manufacturer's software. Each adapter is a GPIB
 **board**: the first is `GPIB0`, and an instrument at address 22 on it is `GPIB0::22::INSTR`. A Prologix or AR488 controller
 on a serial port is a board too: see [Prologix and AR488](Prologix-and-AR488). A LAN/GPIB gateway, such as the Viper488
 Etheric, is not an adapter on the computer but an instrument on the network: see [LAN/GPIB gateways](LAN∕GPIB-gateways).
@@ -33,15 +33,14 @@ board 1: keysight serial MY00000000 pid 0x0718
 ### Viper488 USB/GPIB adapters
 
 The Viper488 Classic, Dualic and Kinetic are Viper488's USB/GPIB adapters. They identify themselves to Windows as WinUSB
-devices, so no driver is needed on any platform. Nothing to set up. The Kinetic and the Dualic have been tested; the Classic
-speaks the same protocol.
+devices, so no driver is needed on any platform. Nothing to set up.
 
 ### Binding an adapter to WinUSB (Windows)
 
-On Windows, a USB device is opened through its driver. The NI, Keysight and CONTEC adapters come with their makers' drivers,
-which only the makers' software can use. Symbiotic VISA needs them on Windows' own **WinUSB** driver instead.
+On Windows, a USB device is opened through its driver. The NI, Keysight and CONTEC adapters come with their manufacturers'
+drivers, which only the manufacturers' software can use. Symbiotic VISA needs them on Windows' own **WinUSB** driver instead.
 
-**Binding takes the adapter away from its maker's software**: NI-488.2, Keysight IO Libraries or CONTEC's driver no longer see
+**Binding takes the adapter away from its manufacturer's software**: NI-488.2, Keysight IO Libraries or CONTEC's driver no longer see
 it until you unbind it.
 
 From PowerShell run as administrator, in the installation folder:
@@ -57,7 +56,7 @@ cd "C:\Program Files\Symbiotic\windows"
 Bind only the adapters you have. The 82357B appears as two different USB devices, one before and one after its firmware is
 loaded, so it needs both lines.
 
-`winusb-unbind.ps1 -VidPid ...` gives an adapter back to its maker's driver.
+`winusb-unbind.ps1 -VidPid ...` gives an adapter back to its manufacturer's driver.
 
 The script makes and signs a small driver package that matches that one device. [USBTMC instruments](USBTMC-instruments) explains
 what it installs. **So far the script has been run on USBTMC instruments, not on these adapters.** A tool that installs WinUSB
@@ -66,9 +65,10 @@ on a device, such as Zadig, does the same job.
 ### Keysight 82357B
 
 The 82357B has no firmware of its own: it is blank each time it is plugged in, and the computer must load its firmware into
-it. The firmware is Keysight's, and Symbiotic VISA may not distribute it. If you have the file `measat_releaseX1.8.hex` (it
-is in linux-gpib's `gpib_firmware` package, under `agilent_82357a/`), copy it into the `firmware` folder of the settings
-folder:
+it. The firmware is Keysight's, and Symbiotic VISA may not distribute it. The file is `measat_releaseX1.8.hex`; it can be
+downloaded from the [linux_gpib_firmware](https://github.com/fmhess/linux_gpib_firmware) repository, in its
+[`agilent_82357a`](https://github.com/fmhess/linux_gpib_firmware/tree/master/agilent_82357a) folder. Copy it into the
+`firmware` folder of the settings folder:
 
 | System | Folder |
 |---|---|

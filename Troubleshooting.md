@@ -63,7 +63,7 @@ let go as soon as the last session using it is closed.
 
 - On Windows, the NI, Keysight and CONTEC adapters must be bound to WinUSB first
   ([GPIB adapters](GPIB-adapters#binding-an-adapter-to-winusb-windows)).
-- Another program holds it: the maker's software, another VISA, or another user's Symbiotic VISA service. A USB device is
+- Another program holds it: the manufacturer's software, another VISA, or another user's Symbiotic VISA service. A USB device is
   given to one program at a time.
 - A Keysight 82357B needs its firmware file; the log names the file it looked for
   ([GPIB adapters](GPIB-adapters#keysight-82357b)).
