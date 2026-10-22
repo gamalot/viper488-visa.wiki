@@ -9,7 +9,7 @@ The shared parts of VISA COM, the global resource manager `VISA.GlobalRM` and th
 ## Setting it up
 
 Register Symbiotic VISA with VISA COM ([IVI registration](IVI-registration#how-to-register)): an installer feature, the
-configuration window's **Settings** page, or `register-visacom.ps1`. Programs that open instruments through `VISA.GlobalRM`
+Instrument Explorer's **Settings** page, or `register-visacom.ps1`. Programs that open instruments through `VISA.GlobalRM`
 then reach Symbiotic VISA's instruments.
 
 Its own resource manager is `Symbiotic.ResourceManager`.

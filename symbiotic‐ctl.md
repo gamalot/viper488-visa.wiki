@@ -1,6 +1,6 @@
 `symbiotic-ctl` is the command-line tool for everything that is not part of VISA: the adapters' settings, which LAN
-instruments and serial controllers are listed, aliases, the I/O trace, the service's log and the diagnostics bundle. The
-configuration window does the same things; use whichever suits you.
+instruments and serial controllers are listed, aliases, the I/O trace, the service's log and the diagnostics bundle.
+Instrument Explorer does the same things; use whichever suits you.
 
 It is on the `PATH` on Windows and Linux. On macOS, type it with its path:
 `/Applications/Symbiotic.app/Contents/MacOS/symbiotic-ctl`.

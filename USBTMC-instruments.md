@@ -21,7 +21,7 @@ symbiotic-ctl usb
 ```
 
 lists every USBTMC device plugged in. One that is used is shown with the driver it is used through; one that is not says why.
-The configuration window's **USB instruments** page shows the same.
+Instrument Explorer's **USB instruments** page shows the same.
 
 ```text
 USB0::0x0957::0x1796::MY00000000::INSTR  (DSO-X 2002A, USB488; WinUSB)

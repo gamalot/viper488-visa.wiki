@@ -1,6 +1,7 @@
-Symbiotic VISA drives four kinds of USB GPIB adapter directly, without the adapter maker's software. Each adapter is a GPIB
+Symbiotic VISA drives four kinds of USB/GPIB adapter directly, without the adapter maker's software. Each adapter is a GPIB
 **board**: the first is `GPIB0`, and an instrument at address 22 on it is `GPIB0::22::INSTR`. A Prologix or AR488 controller
-on a serial port is a board too: see [Prologix and AR488](Prologix-and-AR488).
+on a serial port is a board too: see [Prologix and AR488](Prologix-and-AR488). A LAN/GPIB gateway, such as the Viper488
+Etheric, is not an adapter on the computer but an instrument on the network: see [LAN/GPIB gateways](LAN∕GPIB-gateways).
 
 | You want to | Read |
 |---|---|
@@ -14,12 +15,12 @@ on a serial port is a board too: see [Prologix and AR488](Prologix-and-AR488).
 
 | Adapter | Windows | Linux | macOS |
 |---|---|---|---|
-| **Viper488** | nothing to do | nothing to do (the package's udev rules) | nothing to do |
+| **Viper488 USB/GPIB adapter** (Classic, Dualic, Kinetic) | nothing to do | nothing to do (the package's udev rules) | nothing to do |
 | **NI GPIB-USB-HS** | bind it to WinUSB | nothing to do | nothing to do |
 | **Keysight 82357B** | bind it to WinUSB; copy in its firmware | copy in its firmware | copy in its firmware |
 | **CONTEC GP-IB(USB)FL** | bind it to WinUSB | not yet tested | nothing to do |
 
-Plug the adapter in, then check with `symbiotic-ctl list` or the configuration window's tree. `symbiotic-ctl list` prints one
+Plug the adapter in, then check with `symbiotic-ctl list` or Instrument Explorer's tree. `symbiotic-ctl list` prints one
 line per adapter: its board number, its kind (`viper`, `ni`, `keysight`, `contec` or `prologix`), its serial number and its USB
 product id.
 
@@ -29,9 +30,11 @@ board 0: ni serial 01E80000 pid 0x709b
 board 1: keysight serial MY00000000 pid 0x0718
 ```
 
-### Viper488
+### Viper488 USB/GPIB adapters
 
-The Viper488 identifies itself to Windows as a WinUSB device, so no driver is needed on any platform. Nothing to set up.
+The Viper488 Classic, Dualic and Kinetic are Viper488's USB/GPIB adapters. They identify themselves to Windows as WinUSB
+devices, so no driver is needed on any platform. Nothing to set up. The Kinetic and the Dualic have been tested; the Classic
+speaks the same protocol.
 
 ### Binding an adapter to WinUSB (Windows)
 
@@ -86,7 +89,7 @@ error rather than returning data a byte short. Read long answers to the end befo
 
 ## Board numbers
 
-When the service starts, it numbers the adapters it finds in this order: Viper488s, then NI, then Keysight, then CONTEC,
+When the service starts, it numbers the adapters it finds in this order: Viper488 adapters, then NI, then Keysight, then CONTEC,
 each kind by serial number, then the Prologix and AR488 controllers. With one adapter, it is always `GPIB0`.
 
 While the service runs, **a number stays with its adapter**:
@@ -100,7 +103,7 @@ When the service exits (ten seconds after the last program is done) and starts a
 the order above. A program that must find one particular instrument whatever board it is on should open it by an
 [alias](Aliases) bound to that instrument.
 
-To give up an unplugged adapter's number, remove it: in the window's tree, open the board's menu and choose **Remove…**; or
+To give up an unplugged adapter's number, remove it: in Instrument Explorer's tree, open the board's menu and choose **Remove…**; or
 run `symbiotic-ctl --board 1 forget`. The next new adapter takes that number.
 
 ## Write speed (T1)
@@ -108,7 +111,7 @@ run `symbiotic-ctl --board 1 forget`. The next new adapter takes that number.
 T1 is how long the adapter holds each byte it writes before signalling it valid. It only affects writing; reading speed is
 set by the instrument. Three levels:
 
-| Level | Viper488 | NI | 82357B |
+| Level | Viper488 adapter | NI | 82357B |
 |---|---|---|---|
 | Low | 2 µs | 2 µs | about 2 µs |
 | Normal (default) | 1.1 µs first byte, then 0.5 µs | 500 ns | about 500 ns |
@@ -117,7 +120,7 @@ set by the instrument. Three levels:
 The CONTEC has no levels. **High** suits a short cable and fast instruments; use **Low** if an instrument loses bytes on a
 long cable or with many instruments on the bus.
 
-Set it on the board's page in the window (**Write settling time (T1)**), or:
+Set it on the board's page in Instrument Explorer (**Write settling time (T1)**), or:
 
 ```sh
 symbiotic-ctl --board 0 speed high       # set
@@ -134,7 +137,7 @@ REN (remote enable) is the GPIB line that lets instruments go to **Remote**: an 
 leaves its front panel's control, and some instruments beep when they return to **Local**.
 
 By default, Symbiotic VISA **releases REN** when it opens an adapter. Instruments are then addressed and answer queries
-without going to Remote, and the window's periodic look at the bus does not make them beep.
+without going to Remote, and Instrument Explorer's periodic look at the bus does not make them beep.
 
 Some instruments refuse certain commands in Local; a Fluke 8846A, for example, answers `READ?` only in Remote. For an adapter
 with such instruments, turn on **Hold REN asserted on this adapter** on its board page, or:
@@ -156,6 +159,6 @@ the line is when the adapter is opened. A Prologix controller holds REN itself, 
   search lists primary addresses only. They have been tried on instruments that ignore secondary addresses, not yet on one
   that uses them.
 - **The bus itself**: `GPIB0::INTFC` is a session on the whole bus. `viGpibCommand` sends interface messages with ATN, and
-  reads and writes then move data without addressing anyone. A Viper488 needs firmware with the interface level for this.
+  reads and writes then move data without addressing anyone. A Viper488 adapter needs firmware with the interface level for this.
 - **Not supported**: `viGpibControlATN` and `viGpibPassControl` return `VI_ERROR_NSUP_OPER`.
 - **Seeing the bus**: `symbiotic-ctl --board 0 bus` shows which addresses answered the service's last look at the bus.

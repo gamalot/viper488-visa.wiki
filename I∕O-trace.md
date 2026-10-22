@@ -14,7 +14,7 @@ VISAs.
 > data, `viRead` with the answer, one row with an error status), the filter box and the **Errors only** switch. Frame
 > the error row.
 
-**Closing the window stops recording.** The records stay until you clear them or start recording again. While recording is
+**Closing the trace window stops recording.** The records stay until you clear them or start recording again. While recording is
 off, nothing is written, and the trace costs programs nothing.
 
 ## Reading the trace
@@ -31,7 +31,7 @@ writes the byte count and the data.
 - **Export** saves every record, not only those shown, as a text file where you choose.
 - **Clear** deletes the records.
 
-The window keeps the last 20,000 rows; **Export** includes everything recorded.
+The trace window keeps the last 20,000 rows; **Export** includes everything recorded.
 
 ## From the command line
 
@@ -43,7 +43,7 @@ symbiotic-ctl trace clear     # delete the records
 symbiotic-ctl trace status    # on or off, and where the records are
 ```
 
-`symbiotic-ctl trace on` keeps recording with no window open, until `trace off`. Opening the window and closing it stops it
+`symbiotic-ctl trace on` keeps recording with no window open, until `trace off`. Opening the trace window and closing it stops it
 as well.
 
 ## Where the records are

@@ -33,7 +33,7 @@ VISA, that is the first thing to check when an instrument is missing.
 
 `pyvisa.ResourceManager()` with no argument loads pyvisa's default library. To have that be Symbiotic VISA:
 
-- **Windows**: register Symbiotic VISA with the IVI VISA router (an installer feature, or the configuration window's
+- **Windows**: register Symbiotic VISA with the IVI VISA router (an installer feature, or Instrument Explorer's
   **Settings** page; [IVI registration](IVI-registration)). pyvisa's default on Windows is the router, which then
   reaches Symbiotic VISA's instruments alongside those of any other VISA you have registered.
 - **Any system**: name the library in `.pyvisarc` in your home folder:
@@ -64,6 +64,7 @@ cannot reach the GPIB adapters Symbiotic VISA drives. Use the library path inste
 | LAN, VXI-11 | `TCPIP0::192.168.1.20::INSTR` |
 | LAN, HiSLIP | `TCPIP0::192.168.1.20::hislip0::INSTR` |
 | LAN, raw socket | `TCPIP0::192.168.1.20::5025::SOCKET` |
+| GPIB address 5 behind a LAN/GPIB gateway | `TCPIP0::192.168.1.30::gpib0,5::INSTR` |
 | Serial, Windows | `ASRL3::INSTR` (COM3; `COM3` also works) |
 | Serial, Linux | `ASRL/dev/ttyUSB0::INSTR` |
 | Serial, macOS | `ASRL1::INSTR` (numbered when the port is first seen) |
@@ -131,6 +132,6 @@ An operation on an instrument that another program has locked fails at once with
 
 ## Seeing what happened
 
-The configuration window's **I/O trace** (**Tools › Open I/O trace…**) records every VISA call that every program makes
+Instrument Explorer's **I/O trace** (**Tools › Open I/O trace…**) records every VISA call that every program makes
 through Symbiotic VISA, with its status, its duration and the first bytes of its data. It is the fastest way to see what a
 script actually sent and received ([I/O trace](I∕O-trace)).

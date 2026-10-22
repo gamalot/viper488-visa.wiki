@@ -9,7 +9,7 @@
 1. **Is your program using Symbiotic VISA?** In Python, `print(rm.visalib)`: it must be the path of Symbiotic VISA's
    library ([Python (pyvisa)](Python-(pyvisa)#loading-the-library)). On a computer with another VISA, a program that loads
    "the VISA" by name may get the other one.
-2. **Does Symbiotic VISA see the instrument?** Open the configuration window. If the instrument is in the tree and answers in
+2. **Does Symbiotic VISA see the instrument?** Open Instrument Explorer. If the instrument is in the tree and answers in
    its console, the hardware and Symbiotic VISA are fine, and the problem is between your program and the library. If it is
    not, the problem is the connection, the driver or the settings: look it up below. `symbiotic-ctl list` (GPIB adapters),
    `symbiotic-ctl usb` and `symbiotic-ctl serial` say the same from the command line.
@@ -31,7 +31,7 @@ Use the path for your system and Python ([Python (pyvisa)](Python-(pyvisa)#loadi
 pyvisa looks for another VISA's library, which Symbiotic VISA does not replace: give the path.
 
 **`ResourceManager()` without a path works, but my instruments are missing** (Windows). Without a path, pyvisa loads the IVI
-VISA router, which reaches Symbiotic VISA only once it is registered. Register it in the configuration window's **Settings**
+VISA router, which reaches Symbiotic VISA only once it is registered. Register it in Instrument Explorer's **Settings**
 page, or give the path ([IVI registration](IVI-registration)).
 
 **On a Mac, the program stops at loading the library, with no error.** macOS is waiting for someone to answer a question on
@@ -49,7 +49,7 @@ folder: Windows looks there first. VISA COM programs and IVI drivers that use VI
 upgrade is still connected to the old service. Close the programs the message lists (or run `symbiotic-ctl stop`) and try
 again: the new service then starts by itself.
 
-**The window says Service not running, and nothing in the tree.** If you stopped it on the **Service and diagnostics** page,
+**Instrument Explorer says Service not running, and nothing in the tree.** If you stopped it on the **Service and diagnostics** page,
 click **Start the service**. Any program that uses an instrument also starts it.
 
 **Another tool cannot open an adapter or a USB instrument while Symbiotic VISA is idle.** The service holds them while any
@@ -76,14 +76,14 @@ let go as soon as the last session using it is closed.
 panel; then click **Refresh**. An instrument older than IEEE 488.2 may not answer `*IDN?`: it is still listed, as
 **Not identified**.
 
-**An instrument's page says In use by another application.** A program is using that instrument, so the window does not send
+**An instrument's page says In use by another application.** A program is using that instrument, so Instrument Explorer does not send
 its own `*IDN?`, which would interrupt that program's query. It asks again later; **Ask \*IDN? now** asks at once.
 
 **An instrument answers `*IDN?` but refuses measurement commands, or its error queue has "Command not allowed in local".**
 The instrument is in Local because REN is released, which is the default. Turn on **Hold REN asserted on this adapter** on the
 board's page ([GPIB adapters](GPIB-adapters#ren)).
 
-**An instrument beeps or shows an error when the window is open.** An instrument older than IEEE 488.2 may do so when it is
+**An instrument beeps or shows an error when Instrument Explorer is open.** An instrument older than IEEE 488.2 may do so when it is
 asked `*IDN?`: turn off **Ask \*IDN? automatically** on its page. Some instruments beep when they return from Remote to Local:
 leave REN released, which is the default.
 
@@ -107,9 +107,13 @@ once. Lock it around each query ([Python (pyvisa)](Python-(pyvisa)#several-progr
 **A USBTMC instrument is missing.** `symbiotic-ctl usb` lists every USBTMC device plugged in and, for each one not used, why
 ([USBTMC instruments](USBTMC-instruments)).
 
-**A LAN instrument is missing.** Symbiotic VISA lists only the LAN instruments added in the window or with
+**A LAN instrument is missing.** Symbiotic VISA lists only the LAN instruments added in Instrument Explorer or with
 `symbiotic-ctl lan add`, unless you turn on discovery ([LAN instruments](LAN-instruments)). Check that the computer can reach it:
 `ping` its address.
+
+**An instrument behind a LAN/GPIB gateway is missing.** Add it on the gateway's page with **Find its instruments**, or by
+its resource name. A search leaves out an instrument that does not listen, for example one switched off; **List absent
+instruments** in **Settings** lists it anyway ([LAN/GPIB gateways](LAN∕GPIB-gateways)).
 
 **A LAN instrument's service requests never arrive over VXI-11.** VXI-11 delivers them on a connection the instrument opens
 back to the computer, which a firewall may block. Windows asks about it the first time; allow it on private networks. HiSLIP

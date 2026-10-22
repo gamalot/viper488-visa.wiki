@@ -1,19 +1,19 @@
-The configuration window shows every instrument Symbiotic VISA can reach, lets you talk to each one, and holds the settings
-that are not part of VISA. Open it from the Start menu (Windows) or the applications menu (Linux), where it is
-**Viper488 Symbiotic VISA**, or as **Symbiotic** from Applications (macOS).
+**Symbiotic Instrument Explorer** shows every instrument Symbiotic VISA can reach, lets you talk to each one, and holds the
+settings that are not part of VISA. Open it from the Start menu (Windows) or the applications menu (Linux), where it is
+**Symbiotic Instrument Explorer**, or as **Symbiotic** from Applications (macOS).
 
-Everything the window does goes through the same library your programs use, so what it shows is what they see.
+Everything Instrument Explorer does goes through the same library your programs use, so what it shows is what they see.
 
 | You want to | Read |
 |---|---|
-| Find your way around | [The window at a glance](#the-window-at-a-glance) |
+| Find your way around | [At a glance](#at-a-glance) |
 | Know what an instrument's state means | [The tree](#the-tree) |
 | Send commands by hand | [The console](#the-console) |
 | Set up an adapter, LAN instruments or serial ports | [Board and group pages](#board-and-group-pages) |
 | Change the language, the theme or a VISA-wide setting | [Settings](#settings) |
 | Show a picture beside each instrument | [Pictures](#pictures) |
 
-## The window at a glance
+## At a glance
 
 > **[Screenshot window-01]** The whole window with an instrument selected: the toolbar, the tree with GPIB, USB instruments,
 > LAN instruments and Serial ports, the instrument's page on the right, and the status bar. Number the parts 1 to 5 to match
@@ -60,18 +60,18 @@ Each instrument is named by the model its `*IDN?` answer gives, and its state is
 | **Not identified** | It is there, but has not given a model: it has not been asked, or did not say. |
 | **No answer to \*IDN?** | It is there but did not answer `*IDN?`. Some instruments older than IEEE 488.2 do not. |
 | **\*IDN? off** | Asking `*IDN?` is turned off for it. |
-| **In use by another application** | A program is using it, so the window did not ask `*IDN?` and interrupt that program. It asks again in 30 seconds. |
+| **In use by another application** | A program is using it, so Instrument Explorer did not ask `*IDN?` and interrupt that program. It asks again in 30 seconds. |
 | **Not found** | A configured LAN instrument that does not take a connection. |
 | **Unplugged** | An adapter that has been unplugged. It keeps its board number. |
 
-### What the window watches
+### What it watches
 
-While the window is open and not minimised, it keeps the tree up to date by itself, and the status bar says what came or went:
+While Instrument Explorer is open and not minimised, it keeps the tree up to date by itself, and the status bar says what came or went:
 
 - adapters, USB instruments and serial ports plugged in or out, every 2 seconds. This only reads the system's device lists;
 - LAN instruments, every 10 seconds;
 - GPIB instruments switched on or off, every 15 seconds, by looking at each bus. **This is paused while another program is
-  connected to the service**, and the status bar says **GPIB watch paused**, so that the window never touches an instrument
+  connected to the service**, and the status bar says **GPIB watch paused**, so that Instrument Explorer never touches an instrument
   a program is using. **Refresh** still looks.
 
 ### The instrument's menu
@@ -92,7 +92,7 @@ Right-click an instrument (or press the menu key, or Shift+F10) for:
 - **Open console**.
 - **Aliases**: the names programs can open it by ([Aliases](Aliases)).
 - **Ask \*IDN? automatically**: on by default. Turn it off for an instrument older than IEEE 488.2, which may beep, show an
-  error or not answer when it is asked. The window then never sends it anything by itself.
+  error or not answer when it is asked. Instrument Explorer then never sends it anything by itself.
 - **Hide it from the list**: as in the menu.
 - For a LAN instrument: the protocol (VXI-11, HiSLIP or socket), and **Open its web page in the browser** if it has one.
 
@@ -138,7 +138,7 @@ the reason ([USBTMC instruments](USBTMC-instruments)).
   added until you click **Add** beside an instrument.
 - **Every search also scans the network**: off by default ([LAN instruments](LAN-instruments#discovery)).
 
-A LAN/GPIB gateway has its own page, with **Find its instruments** ([LAN instruments](LAN-instruments#langpib-gateways)).
+A LAN/GPIB gateway has its own page, with **Find its instruments** ([LAN/GPIB gateways](LAN∕GPIB-gateways)).
 
 ### Serial ports
 

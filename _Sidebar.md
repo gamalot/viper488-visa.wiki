@@ -9,13 +9,14 @@
 
 - [GPIB adapters](GPIB-adapters)
 - [Prologix and AR488](Prologix-and-AR488)
+- [LAN/GPIB gateways](LAN∕GPIB-gateways)
 - [USBTMC instruments](USBTMC-instruments)
 - [LAN instruments](LAN-instruments)
 - [Serial instruments](Serial-instruments)
 
-**The window**
+**Instrument Explorer**
 
-- [Configuration window](Configuration-window)
+- [Overview](Instrument-Explorer)
 - [Aliases](Aliases)
 - [Service and diagnostics](Service-and-diagnostics)
 - [I/O trace](I∕O-trace)

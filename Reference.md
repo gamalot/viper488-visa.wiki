@@ -53,7 +53,7 @@ it points to.
   decides whether each appears by name, alias or both ([Aliases](Aliases#what-programs-see)). Listing never opens a
   serial port and never sends a command to an instrument.
 
-Non-VISA settings are never presented as VISA attributes. They are in the configuration window and `symbiotic-ctl`, and the
+Non-VISA settings are never presented as VISA attributes. They are in Instrument Explorer and `symbiotic-ctl`, and the
 write speed is also the exported function `symbioticSpeed(board, level, *out)`.
 
 ## Error statuses
@@ -82,7 +82,7 @@ A failed read is always an error status, never an empty success.
 | macOS | `~/.config/symbiotic` | the same |
 
 On Windows the settings folder is shared by every user of the computer. Each file holds one kind of setting, one entry per
-line. A line that cannot be read is ignored, and the rest of the file still counts. The window and `symbiotic-ctl` write them
+line. A line that cannot be read is ignored, and the rest of the file still counts. Instrument Explorer and `symbiotic-ctl` write them
 for you; you should never need to edit them, but you can.
 
 | File | Holds | Written by |
@@ -93,9 +93,9 @@ for you; you should never need to edit them, but you can.
 | `bridges.conf` | Which serial ports are Prologix or AR488 controllers | Serial ports page, `symbiotic-ctl bridge` |
 | `speed.conf` | Remembered T1 levels, by adapter | board page, `symbiotic-ctl speed` |
 | `ren.conf` | Adapters that hold REN asserted | board page, `symbiotic-ctl ren` |
-| `instruments.conf` | Per instrument: `*IDN?` on or off, hidden, what a search lists; and **List absent instruments** | the window |
+| `instruments.conf` | Per instrument: `*IDN?` on or off, hidden, what a search lists; and **List absent instruments** | Instrument Explorer |
 | `serialports.conf` | macOS only: the number given to each serial port | found ports, the first time |
-| `features.conf` | Which parts the window shows: `service`, `trace`, `alias_binding`, `version` | the window, when missing |
+| `features.conf` | Which parts Instrument Explorer shows: `service`, `trace`, `alias_binding`, `version` | Instrument Explorer, when missing |
 | `pictures.conf`, `pictures/` | Instrument pictures | pictures window |
 | `firmware/` | The Keysight 82357B's firmware, which you copy in | you |
 
@@ -123,7 +123,7 @@ What Symbiotic VISA does on the network:
 - While a VXI-11 session has service-request events enabled, your program listens for the instrument's call back, on the one
   local address that reaches it. Nothing else listens on the network.
 - A scan (when you ask, or at every search if discovery is on) sends a VXI-11 broadcast on port 111 and an mDNS query.
-- The configuration window asks a LAN instrument once on port 80 for its LXI identification, to know whether it has a web
+- Instrument Explorer asks a LAN instrument once on port 80 for its LXI identification, to know whether it has a web
   page.
 
 Programs reach the service on the same computer only: a named pipe on Windows, `\\.\pipe\symbiotic-<your user's SID>`, which
@@ -134,7 +134,7 @@ refuses other computers and checks that the service runs as you; a Unix socket e
 - **Not implemented**: VXI, PXI, shared memory, trigger mapping; HiSLIP encryption (TLS); `viGpibControlATN`,
   `viGpibPassControl`.
 - **Written to the specification, not yet run against the real thing**: a Prologix controller (an AR488 has been); an Agilent
-  E5810A (an E5810A-compatible gateway has been).
+  E5810A (the Viper488 Etheric gateway has been).
 - **Serial instruments** have been run on macOS; on Windows and Linux, so far through a loopback only.
 - **GPIB secondary addresses** have been run against instruments that ignore them, not yet one that uses them. They do not
   work on a Prologix or AR488.
