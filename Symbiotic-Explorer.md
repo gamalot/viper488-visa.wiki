@@ -154,7 +154,7 @@ The gear in the toolbar.
 
 - **Language** (English or Chinese) and **Theme** (follow the system, light or dark);
 - **Zoom**;
-- **Close the console windows when this window closes**: off by default, so the consoles stay open and the application ends
+- **Close the console windows along with Symbiotic Explorer**: off by default, so the consoles stay open and the application ends
   with the last one.
 
 **VISA on this computer** applies to every program:
