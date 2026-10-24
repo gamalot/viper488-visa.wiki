@@ -81,6 +81,13 @@ when the events are disabled or the session is closed. The listening program is 
 firewall asks about it the first time: allow it on private networks, or the service requests never arrive. HiSLIP delivers
 service requests on the connection it already has, and needs nothing.
 
+**HiSLIP has two modes**, and a session starts in the one the instrument offers. In *synchronized* mode (what most
+instruments offer), sending a message discards any reply not yet read. In *overlapped* mode, replies wait in the order of
+their queries, so a program can send several queries and then read the replies one by one; only a device clear discards
+them. `VI_ATTR_TCPIP_HISLIP_OVERLAP_EN` reads the mode in use. Setting it to the other mode does a device clear that asks the
+instrument for that mode; an instrument that will not change keeps the session as it was, and the set returns
+`VI_ERROR_NSUP_ATTR_STATE`. `viClear` keeps the session in the mode it is in.
+
 **Opening** a session is connecting to the instrument. If it does not connect within the open timeout (5 seconds when the
 program gives none), the open fails with `VI_ERROR_RSRC_NFOUND`. A connection that breaks later reports
 `VI_ERROR_CONN_LOST`.
