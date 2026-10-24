@@ -88,6 +88,12 @@ them. `VI_ATTR_TCPIP_HISLIP_OVERLAP_EN` reads the mode in use. Setting it to the
 instrument for that mode; an instrument that will not change keeps the session as it was, and the set returns
 `VI_ERROR_NSUP_ATTR_STATE`. `viClear` keeps the session in the mode it is in.
 
+**TCP options**, on VXI-11, HiSLIP and raw socket sessions alike: `VI_ATTR_TCPIP_NODELAY` (on by default) sends each
+message at once instead of waiting to gather more, and `VI_ATTR_TCPIP_KEEPALIVE` (off by default) has the system probe a
+quiet connection, so that one whose instrument was switched off or unplugged from the network is found broken instead of
+staying open. The probes follow the system's own timings, which on Windows, Linux and macOS alike wait two hours of quiet
+before the first. A HiSLIP session has two connections, and setting either option sets both.
+
 **Opening** a session is connecting to the instrument. If it does not connect within the open timeout (5 seconds when the
 program gives none), the open fails with `VI_ERROR_RSRC_NFOUND`. A connection that breaks later reports
 `VI_ERROR_CONN_LOST`.
