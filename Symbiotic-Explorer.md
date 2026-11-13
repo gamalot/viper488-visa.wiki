@@ -111,6 +111,9 @@ Right-click an instrument (or press the menu key, or Shift+F10) for:
 - **Timeout (ms)** and **Termination** apply to this console's session.
 - **↑** and **↓** go through what you sent.
 - For a LAN instrument with more than one protocol, **Protocol** switches between them.
+- For a serial port, a row of **Baud**, **Data bits**, **Parity**, **Stop bits** and **Flow control**. Before the console
+  has the port open it shows what the port opens at; after, the port as it is. A change is made on the port and kept as
+  its default, so the port opens at it from then on, for every program ([Serial instruments](Serial-instruments#settings)).
 
 The console holds its own VISA session, like any program, so it takes part in locks and waits its turn on the bus.
 

@@ -29,7 +29,19 @@ sudo usermod -aG dialout $USER     # then log out and back in
 
 ## Settings
 
-A port starts at 9600 baud, 8 data bits, no parity, 1 stop bit, no flow control, DTR and RTS set. In pyvisa:
+A port opens at its default settings: 9600 baud, 8 data bits, no parity, 1 stop bit, no flow control, DTR and RTS set,
+unless you have given it others. To give a port other defaults:
+
+- in Symbiotic Explorer, open the console on the port: a row under the buttons has **Baud**, **Data bits**, **Parity**,
+  **Stop bits** and **Flow control**. A change is made on the port at once if the console has it open, and kept as its
+  default.
+- from the command line: `symbiotic-ctl serial set COM3 baud=115200` (also `data=5..8`, `parity=none|odd|even|mark|space`,
+  `stop=1|1.5|2`, `flow=none|xon|rts|dtr`); `symbiotic-ctl serial reset COM3` goes back to 9600 8N1. On Linux name the
+  port by its path, `/dev/ttyUSB0`. `symbiotic-ctl serial` shows each port's defaults.
+
+The defaults are kept in `serial.conf` in the configuration folder and given to the port whenever it is opened while no
+other program has it open. A program can still set its own settings through VISA; those last only while the port is
+open, and the next program gets the defaults again. In pyvisa:
 
 ```python
 inst = rm.open_resource("ASRL3::INSTR", read_termination="\n", write_termination="\n")
