@@ -36,17 +36,18 @@ print(rm.open_resource("GPIB0::22::INSTR").query("*IDN?"))
 | | Resource names | Windows | Linux | macOS |
 |---|---|---|---|---|
 | Viper488 USB/GPIB adapters (Classic, Dualic, Kinetic) | `GPIB0::22::INSTR`, `GPIB0::INTFC` | yes | yes | yes |
-| NI GPIB-USB-HS | the same | yes, once bound to WinUSB | yes | yes |
-| Keysight 82357B | the same | yes, once bound to WinUSB; you supply its firmware | yes; you supply its firmware | yes; you supply its firmware |
-| CONTEC GP-IB(USB)FL | the same | yes, once bound to WinUSB | not yet tested | yes |
+| NI GPIB-USB-HS | the same | yes (on WinUSB) | yes | yes |
+| Keysight 82357B | the same | yes (on WinUSB); you supply its firmware | yes; you supply its firmware | yes; you supply its firmware |
+| CONTEC GP-IB(USB)FL | the same | yes (on WinUSB) | not yet tested | yes |
 | Prologix GPIB-USB, AR488 | the same, once the port is set as a controller | yes | yes | yes |
 | LAN/GPIB gateways (Viper488 Etheric, Agilent E5810A) | `TCPIP0::192.168.1.30::gpib0,5::INSTR` | yes | yes | yes |
 | USBTMC instruments | `USB0::0x0957::0x1796::MY12345678::INSTR` | yes | yes | yes |
 | LAN instruments | `TCPIP0::192.168.1.20::INSTR`, `::hislip0::INSTR`, `::5025::SOCKET` | yes | yes | yes |
 | Serial instruments | `ASRL3::INSTR` (Windows: COM3), `ASRL/dev/ttyUSB0::INSTR` (Linux), `ASRL1::INSTR` (macOS: numbered when first seen) | yes | yes | yes |
 
-Linux packages are built for amd64 and arm64 (a Raspberry Pi 5 with a 64-bit system, for example). The macOS package is built for
-both Apple silicon and Intel Macs; it has been run on Apple silicon only.
+The Windows package is built for x64 and for ARM computers (Windows 11 on Arm; run in a virtual machine so far). Linux packages
+are built for amd64 and arm64 (a Raspberry Pi 5 with a 64-bit system, for example). The macOS package is built for both Apple
+silicon and Intel Macs; it has been run on Apple silicon only.
 
 Some things have been written from the specifications and not yet run against the real thing: a Prologix controller (an
 AR488 has been), and an Agilent E5810A (the Viper488 Etheric gateway has been). [Reference](Reference) lists every

@@ -16,9 +16,9 @@ Etheric, is not an adapter on the computer but an instrument on the network: see
 | Adapter | Windows | Linux | macOS |
 |---|---|---|---|
 | **Viper488 USB/GPIB adapter** (Classic, Dualic, Kinetic) | nothing to do | nothing to do (the package's udev rules) | nothing to do |
-| **NI GPIB-USB-HS** | bind it to WinUSB | nothing to do | nothing to do |
-| **Keysight 82357B** | bind it to WinUSB; copy in its firmware | copy in its firmware | copy in its firmware |
-| **CONTEC GP-IB(USB)FL** | bind it to WinUSB | not yet tested | nothing to do |
+| **NI GPIB-USB-HS** | nothing to do; [bind it](#binding-an-adapter-to-winusb-windows) if NI's driver has it | nothing to do | nothing to do |
+| **Keysight 82357B** | copy in its firmware; [bind it](#binding-an-adapter-to-winusb-windows) if Keysight's driver has it | copy in its firmware | copy in its firmware |
+| **CONTEC GP-IB(USB)FL** | nothing to do; [bind it](#binding-an-adapter-to-winusb-windows) if CONTEC's driver has it | not yet tested | nothing to do |
 
 Plug the adapter in, then check with `symbiotic-ctl list` or Symbiotic Explorer's tree. `symbiotic-ctl list` prints one
 line per adapter: its board number, its kind (`viper`, `ni`, `keysight`, `contec` or `prologix`), its serial number and its USB
@@ -37,13 +37,17 @@ devices, so no driver is needed on any platform. Nothing to set up.
 
 ### Binding an adapter to WinUSB (Windows)
 
-On Windows, a USB device is opened through its driver. The NI, Keysight and CONTEC adapters come with their manufacturers'
-drivers, which only the manufacturers' software can use. Symbiotic VISA needs them on Windows' own **WinUSB** driver instead.
+On Windows, a USB device is opened through its driver, and Symbiotic VISA opens the NI, Keysight and CONTEC adapters
+through Windows' own **WinUSB** driver.
 
-**Binding takes the adapter away from its manufacturer's software**: NI-488.2, Keysight IO Libraries or CONTEC's driver no longer see
-it until you unbind it.
+**An adapter with no driver needs nothing from you.** The installer's binding service gives it WinUSB within a few
+seconds of being plugged in ([Installation](Installation#install)). This is the case on a computer where the
+adapter's maker's software was never installed. The Keysight 82357B is bound twice, once before and once after its firmware
+is loaded, because it then comes back as a different USB device; the service does both.
 
-From PowerShell run as administrator, in the installation folder:
+**An adapter on its maker's driver** (NI-488.2, Keysight IO Libraries or CONTEC's driver installed it) keeps that driver,
+which only the maker's software can use. To use it with Symbiotic VISA, bind it by hand, from PowerShell run as
+administrator, in the installation folder:
 
 ```powershell
 cd "C:\Program Files\Symbiotic\windows"
@@ -53,14 +57,16 @@ cd "C:\Program Files\Symbiotic\windows"
 .\winusb-bind.ps1 -VidPid 06CE:8314      # CONTEC GP-IB(USB)FL
 ```
 
-Bind only the adapters you have. The 82357B appears as two different USB devices, one before and one after its firmware is
-loaded, so it needs both lines.
+Bind only the adapters you have; the 82357B needs both lines. **Binding takes the adapter away from its maker's software**:
+it no longer sees the adapter until you unbind it. The binding is remembered: if Windows gives the adapter its maker's driver
+again (when that software is reinstalled, for example), the service puts it back on WinUSB.
+`winusb-unbind.ps1 -VidPid ...` forgets it and gives the adapter back to its maker's driver.
 
-`winusb-unbind.ps1 -VidPid ...` gives an adapter back to its manufacturer's driver.
+Both scripts use Windows' own WinUSB driver, signed by Microsoft; they install no driver package and no certificate.
 
-The script makes and signs a small driver package that matches that one device. [USBTMC instruments](USBTMC-instruments) explains
-what it installs. **So far the script has been run on USBTMC instruments, not on these adapters.** A tool that installs WinUSB
-on a device, such as Zadig, does the same job.
+**Tested**: an NI GPIB-USB-HS with no driver, bound by the service (Windows 11 on ARM, in a virtual machine); a Keysight
+82357B with no driver, both of its states bound by the service, firmware loaded in 14 s (Windows 11, x64); a CONTEC
+GP-IB(USB)FL taken off CONTEC's driver with `winusb-bind.ps1` (Windows 11, x64). Each was then used with a GPIB instrument.
 
 ### Keysight 82357B
 

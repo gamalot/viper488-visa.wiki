@@ -37,7 +37,7 @@ happens depends on the driver each instrument has:
 
 | The instrument has | Symbiotic VISA uses it | Other VISAs |
 |---|---|---|
-| **No driver** (a clean Windows, no other VISA) | Through WinUSB, which the installer's **USBTMC instruments on WinUSB** feature gives it | Cannot use it |
+| **No driver** (a clean Windows, no other VISA) | Through WinUSB, which the installer's binding service gives it when it is plugged in | Cannot use it |
 | **A vendor's USBTMC driver** (installed by Keysight's, NI's or another VISA) | Through that driver's standard interface (IVI-6.2) | Can use it too |
 | **WinUSB, bound by you** | Through WinUSB, alone | Cannot use it |
 
@@ -53,10 +53,14 @@ cd "C:\Program Files\Symbiotic\windows"
 .\winusb-unbind.ps1 -VidPid F4EC:1103        # gives it back to its vendor's driver
 ```
 
-The script writes a driver package that matches only that vendor and product, so every other instrument stays where it is.
-Windows only accepts a package signed by a certificate it trusts, so the first time the script runs it makes a certificate
-named **Symbiotic device driver** and adds it to the computer's trusted root certificates; later runs reuse it. Its private
-key stays in your user's certificate store. Know that this is what the script does before you run it.
+Only that vendor and product moves; every other instrument stays where it is. The script uses Windows' own WinUSB driver,
+signed by Microsoft, and installs no driver package and no certificate. The binding is remembered: if Windows gives the
+instrument its vendor's driver again, the binding service puts it back on WinUSB, until you unbind it.
+
+An instrument with **no** driver needs none of this: the binding service gives it WinUSB within a few seconds of being
+plugged in ([Installation](Installation#install)). Tested with a Siglent SDS824X HD on Windows 11 on ARM.
+Versions before 0.1.307 made a certificate named **Symbiotic device driver** for this script; upgrading leaves it, and you can
+remove it with `certmgr.msc` if nothing else uses it.
 
 **If an instrument shows "it is bound to … which offers no enabled USBTMC interface"**: the vendor's driver has just taken it
 and has not finished starting. Unplug the instrument and plug it in again, or restart Windows.

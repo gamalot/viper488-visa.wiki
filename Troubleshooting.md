@@ -61,8 +61,10 @@ let go as soon as the last session using it is closed.
 
 **An adapter is not in `symbiotic-ctl list` or the tree.**
 
-- On Windows, the NI, Keysight and CONTEC adapters must be bound to WinUSB first
-  ([GPIB adapters](GPIB-adapters#binding-an-adapter-to-winusb-windows)).
+- On Windows, an NI, Keysight or CONTEC adapter that its maker's driver has must be bound to WinUSB first
+  ([GPIB adapters](GPIB-adapters#binding-an-adapter-to-winusb-windows)). One with no driver is bound by the binding
+  service within a few seconds; if it is not, check that the service **Symbiotic WinUSB binding** is running
+  (`sc query SymbioticBind`) and read `%SystemRoot%\Logs\Symbiotic\bind.log`.
 - Another program holds it: the manufacturer's software, another VISA, or another user's Symbiotic VISA service. A USB device is
   given to one program at a time.
 - A Keysight 82357B needs its firmware file; the log names the file it looked for

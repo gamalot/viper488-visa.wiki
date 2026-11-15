@@ -139,7 +139,8 @@ refuses other computers and checks that the service runs as you; a Unix socket e
 - **GPIB secondary addresses** have been run against instruments that ignore them, not yet one that uses them. They do not
   work on a Prologix or AR488.
 - **The CONTEC adapter on Linux**, and the macOS package on an Intel Mac, have not been tried.
-- **`winusb-bind.ps1`** has been run on USBTMC instruments only, not yet on the GPIB adapters.
+- **Windows on Arm** has been run in a virtual machine only, not yet on a real ARM laptop; there it has no IVI registrations,
+  since no IVI shared components exist for it ([Installation](Installation#windows-on-arm)).
 - **On Windows, two users cannot use one USB adapter at the same moment**: each user runs a service of their own, and a USB
   device is given to one at a time.
 - **A 32-bit program on a computer with NI-VISA** reaches NI-VISA only when it loads `visa32.dll` by name

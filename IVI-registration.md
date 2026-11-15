@@ -27,6 +27,11 @@ needs none.
 The router registration needs the IVI shared components, and VISA.NET needs the IVI VISA.NET shared components: without
 them there is nothing to register with. Any other VISA installs them, as does the IVI Foundation's own installer.
 
+**On Windows on Arm there is nothing to register with.** The IVI Foundation does not support Windows on Arm, so there are no
+IVI shared components for it, and the ARM package does not offer the registrations. Programs there find Symbiotic VISA's
+`visa64.dll` through `PATH` (the installer adds its folder), or by its path; ARM programs and emulated x64 programs load the
+same file ([Installation](Installation#windows-on-arm)).
+
 ## Before you register
 
 Once registered, **every program on the computer that looks for VISA instruments reaches yours**. Some programs do this in the
